@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #5cb85c;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        .task-name {
+            flex-grow: 1;
+        }
+        .task-name.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .actions a {
+            text-decoration: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+        .toggle-btn {
+            background-color: #f0ad4e;
+        }
+        .delete-btn {
+            background-color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Todo Application</h1>
+
+    <form method="post" action="/todo">
+        <input type="text" name="taskName" placeholder="Add a new Task.." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <div>
+        <th:block th:each="task: ${tasks}">
+            <div class="task-item">
+                    <span th:text="${task.taskName}"
+                          th:classappend="${task.isCompleted} ? 'completed' : ''"
+                          class="task-name">
+                        Task Title
+                    </span>
+                <div class="actions">
+                    <a th:href="@{/todo/id/toggle/{myid}(myid=${task.taskId})}" class="toggle-btn">Toggle</a>
+                    <a th:href="@{/todo/id/{myid}(myid=${task.taskId})}" class="delete-btn">Delete</a>
+                </div>
+            </div>
+        </th:block>
+    </div>
+</div>
+</body>
+</html>
